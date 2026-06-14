@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 - Le marché et le cadre de l assurance voyage — TMK Performances</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Nunito:wght@400;500;600;700;800&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--navy:#0d2b56;--blue:#1452a3;--sky:#e8f1fc;--text:#1a1f2e;--muted:#64748b;--border:#e2e8f0;--bg:#f5f7fb;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+.topbar{background:var(--navy);color:#fff;padding:16px 28px;display:flex;align-items:center;gap:14px;}
+.brand{font-family:'Fraunces',serif;font-size:20px;font-weight:900;color:#7dd3fc;}
+.brand small{display:block;font-family:'Nunito',sans-serif;font-size:10.5px;font-weight:600;color:rgba(255,255,255,.7);letter-spacing:.12em;text-transform:uppercase;}
+.hero{max-width:900px;margin:0 auto;padding:42px 24px 8px;}
+.tag{display:inline-block;background:var(--sky);color:var(--blue);font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:18px;}
+h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(28px,4vw,44px);line-height:1.12;color:var(--navy);margin-bottom:14px;}
+.subtitle{font-size:17px;color:var(--muted);max-width:680px;margin-bottom:22px;}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--navy);}
+.player-card{max-width:900px;margin:24px auto 60px;background:#fff;border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 6px 24px rgba(13,43,86,.08);}
+.player-info{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 24px;border-bottom:1px solid var(--border);background:linear-gradient(90deg,#f8fafc,#fff);}
+.player-title{font-weight:800;font-size:16px;color:var(--navy);}
+.pbadge{background:var(--navy);color:#7dd3fc;font-weight:700;font-size:12.5px;padding:6px 14px;border-radius:999px;}
+.player-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;}
+.player-frame #player,.player-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.player-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#94a3b8;background:#0f172a;padding:24px;}
+.pp-icon{font-size:40px;margin-bottom:10px;}
+.pp-title{font-weight:800;font-size:17px;color:#e2e8f0;margin-bottom:6px;}
+.pp-sub{font-size:13.5px;max-width:360px;}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 24px 40px;}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="brand">TMK Performances<small>Formation</small></div></div>
+
+<div class="hero">
+  <span class="tag">Garantie Accident Voyage</span>
+  <h1>Module 1 - Le marché et le cadre de l assurance voyage</h1>
+  <p class="subtitle">Acteurs, cadre légal et vocabulaire essentiel</p>
+  <div class="chips">
+    <span class="chip">⏱ 5 min 38 sec</span>
+    <span class="chip">🖥 1080p</span>
+    <span class="chip">⚡ 0,90×</span>
+    <span class="chip">💬 Sous-titres FR</span>
+  </div>
+</div>
+
+<div class="player-card">
+  <div class="player-info">
+    <span class="player-title">M1 - Comprendre le marché et la distinction assurance / assistance</span>
+    <span class="pbadge">M1 · Marché &amp; cadre</span>
+  </div>
+  <div class="player-frame"><div id="player"></div></div>
+</div>
+
+<footer>© TMK Performances — Ressource de formation</footer>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    var player;
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('player', {
+        height: '100%', width: '100%',
+        videoId: 'RE21T8DUpQQ',
+        playerVars: {
+          'cc_load_policy': 1,
+          'cc_lang_pref':  'fr',
+          'hl':            'fr',
+          'rel':           0,
+          'modestbranding':1
+        },
+        events: {
+          'onReady': function(event) { event.target.setPlaybackRate(0.9); },
+          'onStateChange': function(event) {
+            if (event.data === YT.PlayerState.PLAYING && player.getPlaybackRate() !== 0.9) {
+              player.setPlaybackRate(0.9);
+            }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
